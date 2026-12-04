@@ -1,5 +1,5 @@
 final-project-group-2
-#  French Flashcardս
+#  French Flashcards
 ## Live Application
 [Open French Flashcards]( https://lilit08m-arch.github.io/final-project-group-2/)
 

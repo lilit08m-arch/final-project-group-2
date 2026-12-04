@@ -1,117 +1,121 @@
-{
-const words = [
-    { french: "Bonjour", armenian: "Բարև" },
-    { french: "Merci", armenian: "Շնորհակալություն" },
-    { french: "Maison", armenian: "Տուն" },
-    { french: "Chat", armenian: "Կատու" },
-    { french: "Livre", armenian: "Գիրք" },
-    { french: "Eau", armenian: "Ջուր" },
-    { french: "Amour", armenian: "Սեր" },
-    { french: "École", armenian: "Դպրոց" }
-];
+(() => {
+  const flashcards = [
+    { french: "Bonjour", english: "Hello" },
+    { french: "Merci", english: "Thank you" },
+    { french: "Oui", english: "Yes" },
+    { french: "Non", english: "No" },
+    { french: "S'il vous plaît", english: "Please" },
+    { french: "Eau", english: "Water" },
+    { french: "Livre", english: "Book" },
+    { french: "Ami", english: "Friend" }
+  ];
 
-let currentIndex = 0;
+  let activeIndex = 0;
+  let isFlipped = false;
+  const knownWords = new Set();
 
-const knownWords = new Set();
+  const frenchWordEl = document.getElementById("frenchWord");
+  const translationEl = document.getElementById("translation");
+  const cardLabelEl = document.getElementById("cardLabel");
+  const cardNumberEl = document.getElementById("cardNumber");
+  const flipButton = document.getElementById("flipButton");
+  const previousButton = document.getElementById("previousButton");
+  const nextButton = document.getElementById("nextButton");
+  const knownButton = document.getElementById("knownButton");
+  const shuffleButton = document.getElementById("shuffleButton");
+  const resetButton = document.getElementById("resetButton");
+  const knownCountEl = document.getElementById("knownCount");
+  const progressTextEl = document.getElementById("progressText");
+  const progressFillEl = document.getElementById("progressFill");
 
-const frenchWord = document.getElementById("frenchWord");
-const translation = document.getElementById("translation");
-const knownButton = document.getElementById("knownButton");
-const knownCount = document.getElementById("knownCount");
-const progressText = document.getElementById("progressText");
-const progressFill = document.getElementById("progressFill");
-const cardNumber = document.getElementById("cardNumber");
+  function updateProgress() {
+    const count = knownWords.size;
+    const total = flashcards.length;
+    knownCountEl.textContent = String(count);
+    progressTextEl.textContent = `${count} of ${total} words known`;
+    const percent = total > 0 ? (count / total) * 100 : 0;
+    progressFillEl.style.width = `${percent}%`;
+  }
 
-function showCard() {
-    const word = words[currentIndex];
+  function renderCard() {
+    const currentCard = flashcards[activeIndex];
+    frenchWordEl.textContent = currentCard.french;
+    translationEl.textContent = currentCard.english;
+    cardNumberEl.textContent = `Card ${activeIndex + 1} of ${flashcards.length}`;
 
-    frenchWord.textContent = word.french;
-    translation.textContent = word.armenian;
-
-    translation.classList.add("hidden");
-
-    document.getElementById("showTranslation").textContent =
-        "Show translation";
-
-    cardNumber.textContent =
-        `Card ${currentIndex + 1} of ${words.length}`;
-
-    if (knownWords.has(currentIndex)) {
-        knownButton.textContent = "✓ Known";
+    if (isFlipped) {
+      translationEl.classList.remove("hidden");
+      cardLabelEl.textContent = "FRENCH / ENGLISH";
     } else {
-        knownButton.textContent = "✓ I know this word";
+      translationEl.classList.add("hidden");
+      cardLabelEl.textContent = "FRENCH WORD";
+    }
+
+    if (knownWords.has(currentCard.french)) {
+      knownButton.textContent = "✓ Known word";
+    } else {
+      knownButton.textContent = "✓ Mark as known";
     }
 
     updateProgress();
-}
+  }
 
-function updateProgress() {
-    const count = knownWords.size;
+  function flipCard() {
+    isFlipped = !isFlipped;
+    renderCard();
+  }
 
-    knownCount.textContent = count;
+  function nextCard() {
+    activeIndex = (activeIndex + 1) % flashcards.length;
+    isFlipped = false;
+    renderCard();
+  }
 
-    progressText.textContent =
-        `${count} of ${words.length} words known`;
+  function previousCard() {
+    activeIndex = (activeIndex - 1 + flashcards.length) % flashcards.length;
+    isFlipped = false;
+    renderCard();
+  }
 
-    const percentage = (count / words.length) * 100;
-
-    progressFill.style.width = percentage + "%";
-}
-
-document.getElementById("showTranslation")
-    .addEventListener("click", function() {
-
-        translation.classList.toggle("hidden");
-
-        if (translation.classList.contains("hidden")) {
-            this.textContent = "Show translation";
-        } else {
-            this.textContent = "Hide translation";
-        }
-    });
-
-knownButton.addEventListener("click", function() {
-
-    if (knownWords.has(currentIndex)) {
-        knownWords.delete(currentIndex);
+  function toggleKnownWord() {
+    const wordKey = flashcards[activeIndex].french;
+    if (knownWords.has(wordKey)) {
+      knownWords.delete(wordKey);
     } else {
-        knownWords.add(currentIndex);
+      knownWords.add(wordKey);
     }
+    renderCard();
+  }
 
-    showCard();
-});
+  function shuffleCards() {
+    for (let i = flashcards.length - 1; i > 0; i--) {
+      const randomIdx = Math.floor(Math.random() * (i + 1));
+      const temp = flashcards[i];
+      flashcards[i] = flashcards[randomIdx];
+      flashcards[randomIdx] = temp;
+    }
+    activeIndex = 0;
+    isFlipped = false;
+    renderCard();
+  }
 
-document.getElementById("nextButton")
-    .addEventListener("click", function() {
+  function resetKnownWords() {
+    knownWords.clear();
+    renderCard();
+  }
 
-        currentIndex++;
+  flipButton.addEventListener("click", flipCard);
+  nextButton.addEventListener("click", nextCard);
+  previousButton.addEventListener("click", previousCard);
+  knownButton.addEventListener("click", toggleKnownWord);
+  shuffleButton.addEventListener("click", shuffleCards);
+  resetButton.addEventListener("click", resetKnownWords);
 
-        if (currentIndex >= words.length) {
-            currentIndex = 0;
-        }
+  renderCard();
+})();
 
-        showCard();
-    });
+   
 
-document.getElementById("previousButton")
-    .addEventListener("click", function() {
 
-        currentIndex--;
 
-        if (currentIndex < 0) {
-            currentIndex = words.length - 1;
-        }
 
-        showCard();
-    });
-
-document.getElementById("resetButton")
-    .addEventListener("click", function() {
-
-        knownWords.clear();
-
-        showCard();
-    });
-
-showCard();
-}

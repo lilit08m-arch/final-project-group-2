@@ -20,10 +20,17 @@
       </div>
     </section>
 
-    <section class="card">
-      <p class="label" id="cardLabel">FRENCH WORD</p>
-      <h2 id="frenchWord">Bonjour</h2>
-      <p id="translation" class="translation hidden">Hello</p>
+    <section class="card" id="flashcard">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <p class="label">FRENCH WORD</p>
+          <h2 id="frenchWord">Bonjour</h2>
+        </div>
+        <div class="card-face card-back">
+          <p class="label">ENGLISH TRANSLATION</p>
+          <h2 id="translation" class="translation">Hello</h2>
+        </div>
+      </div>
       <button id="flipButton" class="btn btn-primary" type="button">Flip card</button>
       <p id="cardNumber">Card 1 of 8</p>
     </section>
@@ -41,6 +48,3 @@
   <script src="script.js" defer></script>
 </body>
 </html>
-
-
-    

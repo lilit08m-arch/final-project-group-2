@@ -1,0 +1,131 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+}
+
+.flip-wrapper {
+  display: block;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.flip-checkbox {
+  display: none;
+}
+
+.card {
+  position: relative;
+  height: 220px;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+}
+
+.flip-checkbox:checked + .card {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+}
+
+.front {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+}
+
+.back {
+  background: #dbeafe;
+  border: 1px solid #93c5fd;
+  transform: rotateY(180deg);
+}
+
+.label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.word {
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.js-controls {
+  margin-top: 18px;
+}
+
+.status-bar {
+  display: flex;
+  justify-content: space-around;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-row button {
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-row button:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+
+.btn-row button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

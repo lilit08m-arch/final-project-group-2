@@ -1,4 +1,4 @@
-
+{
 const words = [
     { french: "Bonjour", armenian: "Բարև" },
     { french: "Merci", armenian: "Շնորհակալություն" },
@@ -114,3 +114,4 @@ document.getElementById("resetButton")
     });
 
 showCard();
+}

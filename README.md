@@ -19,7 +19,11 @@ Users can view French words, check their translations, shuffle flashcards, mark 
 - CSS
 - JavaScript
 - ## Team members and responsibilities
+
 - 1. Muradyan Lilit Karapeti(in GitHub lilit08m-arch)- Mark words as known
+
+- 1. Muradyan Lilit Karapeti( in GitHub lilit08m-arch) - Mark words as known
+
   2. Pirumyan Elina- SHuffle
   3. Muradyan Lilit Kareni- Score
   4. Mkrtchyan Gayane- Flip a card

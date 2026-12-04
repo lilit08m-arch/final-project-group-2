@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,25 +22,23 @@
     </section>
 
     <section class="card">
-      <p class="label">FRENCH WORD</p>
+      <p class="label" id="cardLabel">FRENCH WORD</p>
       <h2 id="frenchWord">Bonjour</h2>
       <p id="translation" class="translation hidden">Hello</p>
-      <button id="showTranslation" type="button">Flip card</button>
+      <button id="flipButton" class="btn btn-primary" type="button">Flip card</button>
       <p id="cardNumber">Card 1 of 8</p>
     </section>
 
     <div class="buttons">
-      <button id="previousButton" type="button">Previous</button>
-      <button id="knownButton" type="button">✓ Mark as known</button>
-      <button id="nextButton" type="button">Next</button>
-      <button id="shuffleButton" type="button">Shuffle</button>
+      <button id="previousButton" class="btn btn-secondary" type="button">← Previous</button>
+      <button id="knownButton" class="btn btn-success" type="button">✓ Mark as known</button>
+      <button id="nextButton" class="btn btn-secondary" type="button">Next →</button>
+      <button id="shuffleButton" class="btn btn-secondary" type="button">Shuffle</button>
     </div>
 
-    <button id="resetButton" class="reset" type="button">Reset known words</button>
+    <button id="resetButton" class="btn btn-reset" type="button">Reset known words</button>
   </main>
 
   <script src="script.js" defer></script>
-  <script src="shuffle.js" defer></script>
 </body>
 </html>
-  

@@ -14,9 +14,9 @@
   let isFlipped = false;
   const knownWords = new Set();
 
+  const flashcardEl = document.getElementById("flashcard");
   const frenchWordEl = document.getElementById("frenchWord");
   const translationEl = document.getElementById("translation");
-  const cardLabelEl = document.getElementById("cardLabel");
   const cardNumberEl = document.getElementById("cardNumber");
   const flipButton = document.getElementById("flipButton");
   const previousButton = document.getElementById("previousButton");
@@ -43,13 +43,7 @@
     translationEl.textContent = currentCard.english;
     cardNumberEl.textContent = `Card ${activeIndex + 1} of ${flashcards.length}`;
 
-    if (isFlipped) {
-      translationEl.classList.remove("hidden");
-      cardLabelEl.textContent = "FRENCH / ENGLISH";
-    } else {
-      translationEl.classList.add("hidden");
-      cardLabelEl.textContent = "FRENCH WORD";
-    }
+    flashcardEl.classList.toggle("is-flipped", isFlipped);
 
     if (knownWords.has(currentCard.french)) {
       knownButton.textContent = "✓ Known word";
@@ -113,9 +107,3 @@
 
   renderCard();
 })();
-
-   
-
-
-
-

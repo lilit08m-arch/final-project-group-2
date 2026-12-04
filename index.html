@@ -1,3 +1,4 @@
+ feature/make-words-as-known
  <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -33,19 +34,65 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">feature/make-words-as-known
+    <title>French Flashcards</title>
+    <link rel="stylesheet" href="style.css">
+
 
     <title>French Flashcards</title>
 
     <link rel="stylesheet" href="./style.css">
     <script src="./shuffle.js" defer></script>
+
 </head>
 
 <body>
 
     <main class="container">
+ feature/make-words-as-known
+        <p class="subtitle">UFAR • French practice</p>
 
-        <h1>🇫🇷 French Flashcards</h1>
+        <h1>French Flashcards</h1>
+
+        <p>Learn a little French, one word at a time.</p>
+
+        <section class="progress">
+            <p>Words marked as known: <span id="knownCount">0</span></p>
+            <p id="progressText">0 of 8 words known</p>
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+        </section>
+
+        <section class="card">
+            <p class="label">FRENCH WORD</p>
+
+            <h2 id="frenchWord">Bonjour</h2>
+
+            <p id="translation" class="translation hidden">
+                Hello
+            </p>
+
+            <button id="showTranslation">
+                Show translation
+            </button>
+
+            <p id="cardNumber">Card 1 of 8</p>
+        </section>
+
+        <div class="buttons">
+            <button id="previousButton">Previous</button>
+            <button id="knownButton">✓ I know this word</button>
+            <button id="nextButton">Next</button>
+        </div>
+
+        <button id="resetButton" class="reset">
+            Reset known words
+        </button>
+    </main>
+
+    <script src="script.js"></script>
+  <h1>🇫🇷 French Flashcards</h1>
 
         <p class="subtitle">
             Learn French words easily!
@@ -81,7 +128,7 @@
 
         <p id="counter">Card 1 of 10</p>
 
-    </main>
+  </main>
 
 </body>
 </html>

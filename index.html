@@ -1,16 +1,55 @@
+ feature/make-words-as-known
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>French Flip Card</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>French Flashcard</h1>
 
+    <label class="flip-wrapper">
+      <input type="checkbox" class="flip-checkbox" />
+      <div class="card">
+        <div class="face front">
+          <span class="label">Français</span>
+          <p class="word">Bonjour</p>
+          <span class="hint">Click to flip</span>
+        </div>
+        <div class="face back">
+          <span class="label">English</span>
+          <p class="word">Hello / Good morning</p>
+          <span class="hint">Click to flip back</span>
+        </div>
+      </div>
+    </label>
+  </main>
+  <script src="flashcards.js"></script>
+</body>
+</html>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">feature/make-words-as-known
     <title>French Flashcards</title>
     <link rel="stylesheet" href="style.css">
+
+
+    <title>French Flashcards</title>
+
+    <link rel="stylesheet" href="./style.css">
+    <script src="./shuffle.js" defer></script>
+
 </head>
 
 <body>
 
     <main class="container">
+ feature/make-words-as-known
         <p class="subtitle">UFAR • French practice</p>
 
         <h1>French Flashcards</h1>
@@ -53,6 +92,43 @@
     </main>
 
     <script src="script.js"></script>
+  <h1>🇫🇷 French Flashcards</h1>
+
+        <p class="subtitle">
+            Learn French words easily!
+        </p>
+
+        <div class="card" id="flashcard">
+
+            <h2 id="french-word">Bonjour</h2>
+
+            <p id="translation">Hello</p>
+
+            <button id="flip-btn" class="flip-button">
+                Flip Card
+            </button>
+
+        </div>
+
+        <div class="buttons">
+
+            <button id="previous-btn">
+                ← Previous
+            </button>
+
+            <button id="next-btn">
+                Next →
+            </button>
+
+            <button id="shuffle-btn">
+                🔀 Shuffle
+            </button>
+
+        </div>
+
+        <p id="counter">Card 1 of 10</p>
+
+  </main>
 
 </body>
 </html>

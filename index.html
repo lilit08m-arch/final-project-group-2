@@ -1,58 +1,45 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>French Flashcards</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="./script.js" defer></script>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>French Flashcards</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
+  <main class="container">
+    <p class="subtitle">UFAR • French practice</p>
+    <h1>French Flashcards</h1>
+    <p>Learn a little French, one word at a time.</p>
 
-    <main class="container">
-        <p class="subtitle">UFAR • French practice</p>
+    <section class="progress">
+      <p>Words marked as known: <span id="knownCount">0</span></p>
+      <p id="progressText">0 of 8 words known</p>
+      <div class="progress-bar">
+        <div id="progressFill"></div>
+      </div>
+    </section>
 
-        <h1>French Flashcards</h1>
+    <section class="card">
+      <p class="label">FRENCH WORD</p>
+      <h2 id="frenchWord">Bonjour</h2>
+      <p id="translation" class="translation hidden">Hello</p>
+      <button id="showTranslation" type="button">Show translation</button>
+      <p id="cardNumber">Card 1 of 8</p>
+    </section>
 
-        <p>Learn a little French, one word at a time.</p>
+    <div class="buttons">
+      <button id="previousButton" type="button">Previous</button>
+      <button id="knownButton" type="button">✓ I know this word</button>
+      <button id="nextButton" type="button">Next</button>
+      <button id="shuffleButton" type="button">Shuffle</button>
+    </div>
 
-        <section class="progress">
-            <p>Words marked as known: <span id="knownCount">0</span></p>
-            <p id="progressText">0 of 8 words known</p>
-            <div class="progress-bar">
-                <div id="progressFill"></div>
-            </div>
-        </section>
+    <button id="resetButton" class="reset" type="button">Reset known words</button>
+  </main>
 
-        <section class="card">
-            <p class="label">FRENCH WORD</p>
-
-            <h2 id="frenchWord">Bonjour</h2>
-
-            <p id="translation" class="translation hidden">
-                Hello
-            </p>
-
-            <button id="showTranslation">
-                Show translation
-            </button>
-
-            <p id="cardNumber">Card 1 of 8</p>
-        </section>
-
-        <div class="buttons">
-            <button id="previousButton">Previous</button>
-            <button id="knownButton">✓ I know this word</button>
-            <button id="nextButton">Next</button>
-        </div>
-
-        <button id="resetButton" class="reset">
-            Reset known words
-        </button>
-    </main> 
- <script src="script.js"></script>
+  <script src="script.js" defer></script>
+  <script src="shuffle.js" defer></script>
 </body>
 </html>
 

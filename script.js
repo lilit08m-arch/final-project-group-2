@@ -1,4 +1,3 @@
-
 (() => {
   const flashcards = [
     { french: "Bonjour", english: "Hello" },
@@ -27,13 +26,18 @@
   const resetButton = document.getElementById("resetButton");
   const knownCountEl = document.getElementById("knownCount");
   const progressTextEl = document.getElementById("progressText");
+  const learnedSummaryEl = document.getElementById("learnedSummary");
   const progressFillEl = document.getElementById("progressFill");
 
   function updateProgress() {
     const count = knownWords.size;
     const total = flashcards.length;
+    const wordLabel = count === 1 ? "word" : "words";
+
     knownCountEl.textContent = String(count);
     progressTextEl.textContent = `${count} of ${total} words known`;
+    learnedSummaryEl.textContent = `You have learned ${count} ${wordLabel}!`;
+
     const percent = total > 0 ? (count / total) * 100 : 0;
     progressFillEl.style.width = `${percent}%`;
   }
@@ -107,44 +111,4 @@
   resetButton.addEventListener("click", resetKnownWords);
 
   renderCard();
-})()
-// Score System for French Flashcards
-
-let knownWords = new Set();
-
-// Update score on the screen
-function updateScore() {
-const scoreElement = document.getElementById("score");
-const progressElement = document.getElementById("progress");
-
-if (scoreElement) {
-    scoreElement.textContent = knownWords.size;
-}
-
-if (progressElement) {
-    progressElement.textContent =
-        `You have learned ${knownWords.size} words!`;
-}
-}
-
-// Mark a word as known
-function markWordAsKnown(word) {
-if (!word || knownWords.has(word)) {
-return;
-}
-
-knownWords.add(word);
-updateScore();
-}
-
-// Reset score
-function resetScore() {
-knownWords.clear();
-updateScore();
-}
-
-// Get current score
-function getScore() {
-return knownWords.size;
-}
-
+})();

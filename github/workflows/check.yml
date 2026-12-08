@@ -9,7 +9,7 @@ jobs:
 
       - name: Check required project files exist
         run: |
-          for file in index.html script.js style.css; do
+          for file in index.html script.js styles.css; do
             if [ ! -f "$file" ]; then
               echo "Missing required file: $file"
               exit 1

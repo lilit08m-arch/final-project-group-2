@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>French Flashcards</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <p class="subtitle">UFAR • French practice</p>
+    <h1>French Flashcards</h1>
+    <p>Learn a little French, one word at a time.</p>
+
+    <section class="progress">
+      <p>Words marked as known: <span id="knownCount">0</span></p>
+      <p id="progressText">0 of 8 words known</p>
+      <p id="learnedSummary" class="learned-summary">You have learned 0 words!</p>
+      <div class="progress-bar">
+        <div id="progressFill"></div>
+      </div>
+    </section>
+
+    <section class="card" id="flashcard">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <p class="label">FRENCH WORD</p>
+          <h2 id="frenchWord">Bonjour</h2>
+        </div>
+        <div class="card-face card-back">
+          <p class="label">ENGLISH TRANSLATION</p>
+          <h2 id="translation" class="translation">Hello</h2>
+        </div>
+      </div>
+      <button id="flipButton" class="btn btn-primary" type="button">Flip card</button>
+      <p id="cardNumber">Card 1 of 8</p>
+    </section>
+
+    <div class="buttons">
+      <button id="previousButton" class="btn btn-secondary" type="button">← Previous</button>
+      <button id="knownButton" class="btn btn-success" type="button">✓ Mark as known</button>
+      <button id="nextButton" class="btn btn-secondary" type="button">Next →</button>
+      <button id="shuffleButton" class="btn btn-secondary" type="button">Shuffle</button>
+    </div>
+
+    <button id="resetButton" class="btn btn-reset" type="button">Reset known words</button>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
